@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Architects+Daughter&family=DM+Sans:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Pastel Romantic Palette */
+  --background: 340 100% 97%;      /* Very light pink */
+  --foreground: 345 80% 35%;       /* Deep rose */
+  
+  --primary: 345 85% 60%;          /* Vibrant pink */
+  --primary-foreground: 0 0% 100%;
+  
+  --secondary: 330 60% 94%;        /* Soft lilac/pink */
+  --secondary-foreground: 345 60% 45%;
+  
+  --muted: 330 30% 96%;
+  --muted-foreground: 345 20% 50%;
+  
+  --accent: 350 100% 88%;          /* Blush */
+  --accent-foreground: 345 80% 35%;
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 345 40% 90%;
+  --input: 345 40% 90%;
+  --ring: 345 85% 60%;
+  
+  --radius: 1rem;
+  
+  --font-hand: 'Architects Daughter', cursive;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased overflow-x-hidden selection:bg-primary/20 selection:text-primary;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-hand);
+    @apply font-bold tracking-tight text-foreground;
+  }
+}
+
+@layer utilities {
+  .text-shadow-sm {
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.1);
+  }
+  
+  .text-shadow-glow {
+    text-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+  }
+}
+
+/* Floating hearts animation */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); opacity: 0; }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.6; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+.floating-heart {
+  position: fixed;
+  color: #ffb7c5;
+  font-size: 24px;
+  user-select: none;
+  pointer-events: none;
+  z-index: 0;
+  animation: float linear forwards;
+}

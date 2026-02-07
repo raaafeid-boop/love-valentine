@@ -1,0 +1,46 @@
+💕 Valentine's Day Interactive Website
+Overview
+A cute, interactive Valentine's Day website inspired by the viral "Will you be my Valentine?" meme. The page features playful anti-gravity animations, a dodging "No" button, and a full-screen animated love letter reveal on "Yes".
+
+Page 1: The Valentine Question
+Header & Atmosphere
+Pastel pink/red/white romantic theme with soft gradient background
+Floating heart particles drifting gently across the screen
+Cute rounded Google Font (Pacifico) for headings
+The title "Hey বাবুইপাখি, will you be my Valentine?" floats up into place with an anti-gravity entrance animation
+Name is customizable via URL query parameter (?name=বাবুইপাখি)
+Two Buttons: "Yes" and "No"
+Both buttons bob gently as if floating in zero gravity
+"Yes" button: Glowing, heart-decorated, inviting — pulses softly
+"No" button: Same styling but with the dodging mechanic
+The "No" Button Dodge Mechanic
+On desktop: When the user hovers near the button, it smoothly flies to a random position on screen (CSS transitions + JS random positioning)
+On mobile: Uses touch events — when the user taps near it, it escapes to a new spot
+After 4 dodges, the "No" button shrinks and the "Yes" button grows dramatically with a playful message like "There's only one answer! 😉"
+If they finally manage to click "No", it just triggers the "Yes" response anyway with a "Nice try!" message
+Anti-Gravity Feel
+Elements gently float and bob using CSS keyframe animations
+Subtle parallax-like movement on mouse/touch input
+Buttons and text have a weightless, bouncy feel
+Page 2: The Love Letter Celebration (on "Yes" click)
+Full-Screen Animated Love Letter
+Screen transitions with a heart-shaped wipe or fade
+A scroll/letter unfolds from the center with a smooth CSS animation
+Sweet romantic message displayed with typewriter-style text animation:
+"Yay! You said yes! 💕 You make every day feel like Valentine's Day. I love you more than words can say. Happy Valentine's Day, বাবুইপাখি! 🌹"
+
+Background fills with floating hearts, sparkles, and love emojis
+Confetti-like heart particles burst and rain down
+Soft animated gradient background in warm pinks and reds
+Technical Details
+Fully responsive: desktop (large fonts, spacious layout) and mobile (compact, 48px+ touch targets)
+Touch-optimized: touchstart/touchmove events for mobile dodge mechanics
+Pure CSS animations (no external animation libraries)
+Google Fonts: Pacifico for headings, soft sans-serif for body
+All vanilla — no external dependencies beyond what's already installed
+Clean, well-commented React components
+Pages & Components
+ValentinePage — Main question page with floating elements and dodge button
+LoveLetterCelebration — Full-screen animated love letter reveal
+FloatingHearts — Background particle animation component
+DodgeButton — The anti-gravity "No" button logic
